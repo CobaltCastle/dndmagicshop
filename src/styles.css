@@ -10,7 +10,7 @@
   --color-tag: #d9bf86;
   --color-accent: rgb(90, 30, 140);
   --color-link: #1a120b;
-  --color-button: rgb(0, 55, 255);
+  --color-button: var(--color-accent);
   --color-button-danger: rgb(229, 7, 18);
   --color-button-text: #ffffff;
   --color-danger: #a3241b;

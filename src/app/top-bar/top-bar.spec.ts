@@ -68,9 +68,11 @@ describe('TopBar', () => {
     expect(shop.items().length).toBe(15);
   });
 
-  it('explains Open Shop in a tooltip', async () => {
-    const { openButton } = await setup();
+  it('shows a tooltip on Open Shop and Roll Initiative', async () => {
+    const { element, openButton } = await setup();
     expect(openButton.title).toBe('Shuffle All Items');
+    const link = element.querySelector<HTMLAnchorElement>('a.button--danger')!;
+    expect(link.title).toBe('So your party did a dumb, huh?');
   });
 
   it('restocks the shop when Open Shop is clicked', async () => {
