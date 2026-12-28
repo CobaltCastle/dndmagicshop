@@ -9,9 +9,9 @@ describe('TopBar', () => {
     await fixture.whenStable();
     const shop = TestBed.inject(ShopService);
     const element = fixture.nativeElement as HTMLElement;
-    const [minSelect, maxSelect] = Array.from(element.querySelectorAll('select'));
+    const [minSelect, maxSelect, countSelect] = Array.from(element.querySelectorAll('select'));
     const openButton = element.querySelector<HTMLButtonElement>('button')!;
-    return { fixture, shop, element, minSelect, maxSelect, openButton };
+    return { fixture, shop, element, minSelect, maxSelect, countSelect, openButton };
   }
 
   it('shows the greeting and links Roll Initiative to the stat block', async () => {
@@ -57,6 +57,22 @@ describe('TopBar', () => {
       "minimum spell level can't be higher",
     );
     expect(openButton.disabled).toBe(true);
+  });
+
+  it('stocks the number of items picked, starting from 9', async () => {
+    const { shop, countSelect, openButton } = await setup();
+    expect(countSelect.value).toBe('9');
+    countSelect.value = '15';
+    countSelect.dispatchEvent(new Event('change'));
+    openButton.click();
+    expect(shop.items().length).toBe(15);
+  });
+
+  it('shows a tooltip on Open Shop and Roll Initiative', async () => {
+    const { element, openButton } = await setup();
+    expect(openButton.title).toBe('Shuffle All Items');
+    const link = element.querySelector<HTMLAnchorElement>('a.button--danger')!;
+    expect(link.title).toBe('So your party did a dumb, huh?');
   });
 
   it('restocks the shop when Open Shop is clicked', async () => {

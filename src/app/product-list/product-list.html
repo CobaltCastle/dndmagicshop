@@ -7,30 +7,33 @@
         </a>
       </h2>
 
-      <ul class="product__tags">
-        <li class="tag">
-          {{ item.spell.level === 0 ? 'Cantrip' : 'Level ' + item.spell.level }}
-        </li>
-        @if (item.saveDc !== null) {
-          <li class="tag">Save DC {{ item.saveDc }}</li>
-        }
-        @if (item.spell.attackRoll) {
-          <li class="tag tag--attack">
-            <span class="material-icons" aria-hidden="true">whatshot</span>
-            Attack roll
+      <div class="product__details">
+        <ul class="product__tags">
+          <li class="tag">
+            {{ item.spell.level === 0 ? 'Cantrip' : 'Level ' + item.spell.level }}
           </li>
-        }
-      </ul>
+          @if (item.saveDc !== null) {
+            <li class="tag">Save DC {{ item.saveDc }}</li>
+          }
+          @if (item.spell.attackRoll) {
+            <li class="tag tag--attack">
+              <span class="material-icons" aria-hidden="true">whatshot</span>
+              Attack roll
+            </li>
+          }
+        </ul>
 
-      <button
-        type="button"
-        class="button product__reshuffle"
-        [disabled]="!shop.isLevelRangeValid()"
-        (click)="shop.reshuffle(index)"
-      >
-        <span class="material-icons" aria-hidden="true">replay</span>
-        Re-Shuffle
-      </button>
+        <button
+          type="button"
+          class="button product__reshuffle"
+          title="Re-Shuffle this Item"
+          aria-label="Re-Shuffle this Item"
+          [disabled]="!shop.isLevelRangeValid()"
+          (click)="shop.reshuffle(index)"
+        >
+          <span class="material-icons" aria-hidden="true">replay</span>
+        </button>
+      </div>
     </li>
   }
 </ul>

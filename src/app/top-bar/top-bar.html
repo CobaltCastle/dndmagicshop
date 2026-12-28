@@ -8,7 +8,7 @@
     </div>
 
     <div class="top-bar__controls">
-      <fieldset class="level-range">
+      <fieldset class="control-group">
         <legend>Spell level</legend>
         <label>
           Min
@@ -32,10 +32,23 @@
         </label>
       </fieldset>
 
+      <fieldset class="control-group">
+        <legend>Stock</legend>
+        <label>
+          Items
+          <select (change)="onItemCountChange($event)">
+            @for (count of itemCounts; track count) {
+              <option [value]="count" [selected]="count === shop.itemCount()">{{ count }}</option>
+            }
+          </select>
+        </label>
+      </fieldset>
+
       <div class="top-bar__actions">
         <button
           type="button"
           class="button"
+          title="Shuffle All Items"
           [disabled]="!shop.isLevelRangeValid()"
           (click)="shop.openShop()"
         >
@@ -44,6 +57,7 @@
         </button>
         <a
           class="button button--danger"
+          title="So your party did a dumb, huh?"
           [href]="shop.statBlock().url"
           target="_blank"
           rel="noopener noreferrer"

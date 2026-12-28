@@ -8,7 +8,8 @@ import { pickRandom } from './random';
 
 export const MIN_SPELL_LEVEL = 0;
 export const MAX_SPELL_LEVEL = 9;
-export const ITEMS_PER_SHOP = 10;
+export const DEFAULT_ITEM_COUNT = 9;
+export const MAX_ITEM_COUNT = 30;
 
 /** Holds the shop's state and generates its random stock. Runs entirely in the browser. */
 @Injectable({ providedIn: 'root' })
@@ -16,6 +17,9 @@ export class ShopService {
   readonly minLevel = signal(MIN_SPELL_LEVEL);
   readonly maxLevel = signal(MAX_SPELL_LEVEL);
   readonly isLevelRangeValid = computed(() => this.minLevel() <= this.maxLevel());
+
+  /** How many items the next {@link openShop} stocks. */
+  readonly itemCount = signal(DEFAULT_ITEM_COUNT);
 
   private readonly _items = signal<readonly MagicItem[]>([]);
   private readonly _greeting = signal('');
@@ -37,7 +41,7 @@ export class ShopService {
     }
     this._greeting.set(pickRandom(SHOP_GREETINGS));
     this.rollStatBlock();
-    this._items.set(Array.from({ length: ITEMS_PER_SHOP }, () => this.generateItem()));
+    this._items.set(Array.from({ length: this.itemCount() }, () => this.generateItem()));
   }
 
   /** Replaces one item with a new one in the current level range. */

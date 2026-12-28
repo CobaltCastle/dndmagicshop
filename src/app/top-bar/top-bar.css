@@ -47,7 +47,7 @@
   gap: 1rem;
 }
 
-.level-range {
+.control-group {
   display: flex;
   gap: 0.75rem;
   margin: 0;
@@ -56,12 +56,12 @@
   border-radius: 6px;
 }
 
-.level-range legend {
+.control-group legend {
   padding: 0 0.25rem;
   font-weight: 700;
 }
 
-.level-range label {
+.control-group label {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -85,11 +85,11 @@
 @media (max-width: 600px) {
   .top-bar__controls,
   .top-bar__actions,
-  .level-range {
+  .control-group {
     width: 100%;
   }
 
-  .level-range label,
+  .control-group label,
   .top-bar__actions .button {
     flex: 1;
   }
