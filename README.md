@@ -1,6 +1,6 @@
 # D&D Magic Shop
 
-[![Open the shop](https://img.shields.io/badge/%F0%9F%A7%99_Open_the_shop-rakiir.github.io%2Fdndmagicshop-6f42c1?style=for-the-badge)](https://rakiir.github.io/dndmagicshop/)
+[![Open the shop](https://img.shields.io/badge/%F0%9F%A7%99_Open_the_shop-cobaltcastle.github.io%2Fdndmagicshop-6f42c1?style=for-the-badge)](https://cobaltcastle.github.io/dndmagicshop/)
 
 **Play it now: https://rakiir.github.io/dndmagicshop/** (free, hosted on GitHub Pages, works on phones too)
 
