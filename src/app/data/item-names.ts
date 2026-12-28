@@ -78,6 +78,19 @@ export const ITEM_ADJECTIVES: readonly string[] = [
   'Fey',
   'Druidic',
   'Halfling',
+  'Purring',
+  'Singing',
+  'Ominous',
+  'Mysterious',
+  'Unassuming',
+  'Moonlit',
+  'Weathered',
+  'Translucent',
+  'Slightly Used',
+  'Experimental',
+  'Misunderstood',
+  "Witch's",
+  "Pirate's",
 ];
 
 /** Physical objects that a spell can be bound to. */
