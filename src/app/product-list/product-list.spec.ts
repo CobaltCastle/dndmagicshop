@@ -52,6 +52,16 @@ describe('ProductList', () => {
     expect(link.textContent?.trim()).toBe(`${after[3].name} of ${after[3].spell.name}`);
   });
 
+  it('shows Re-Shuffle as an icon with a tooltip, next to the tags', async () => {
+    const { products } = await setup();
+    for (const card of products()) {
+      const button = card.querySelector<HTMLButtonElement>('.product__details > button')!;
+      expect(button.textContent?.trim()).toBe('replay');
+      expect(button.title).toBe('Re-Shuffle this Item');
+      expect(button.getAttribute('aria-label')).toBe('Re-Shuffle this Item');
+    }
+  });
+
   it('disables Re-Shuffle while the level range is invalid', async () => {
     const { fixture, shop, products } = await setup();
     shop.minLevel.set(8);

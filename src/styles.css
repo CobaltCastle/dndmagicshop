@@ -8,9 +8,10 @@
   --color-ink: #1a120b;
   --color-border: #b89b6a;
   --color-tag: #d9bf86;
-  --color-accent: #5a1e8c;
+  --color-accent: rgb(90, 30, 140);
   --color-link: #1a120b;
-  --color-button: #2c3e8f;
+  --color-button: rgb(0, 55, 255);
+  --color-button-danger: rgb(229, 7, 18);
   --color-button-text: #ffffff;
   --color-danger: #a3241b;
   --color-focus: #f2b632;
@@ -99,7 +100,7 @@ select {
 }
 
 .button--danger {
-  background: var(--color-danger);
+  background: var(--color-button-danger);
 }
 
 .button .material-icons {

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { SHOP_OWNER_STAT_BLOCKS } from './data/shop-owner';
 import { SPELLS } from './data/spells';
 import { saveDcForLevel, spellUrl } from './magic-item';
-import { ITEMS_PER_SHOP, MAX_SPELL_LEVEL, MIN_SPELL_LEVEL, ShopService } from './shop.service';
+import { DEFAULT_ITEM_COUNT, MAX_SPELL_LEVEL, MIN_SPELL_LEVEL, ShopService } from './shop.service';
 
 describe('ShopService', () => {
   let shop: ShopService;
@@ -13,7 +13,7 @@ describe('ShopService', () => {
   });
 
   it('opens with a full shop and a greeting', () => {
-    expect(shop.items().length).toBe(ITEMS_PER_SHOP);
+    expect(shop.items().length).toBe(DEFAULT_ITEM_COUNT);
     expect(shop.greeting()).not.toBe('');
   });
 
@@ -87,13 +87,21 @@ describe('ShopService', () => {
     const before = shop.items();
     shop.openShop();
     const after = shop.items();
-    expect(after.length).toBe(ITEMS_PER_SHOP);
+    expect(after.length).toBe(DEFAULT_ITEM_COUNT);
     after.forEach((item, i) => expect(item.id).not.toBe(before[i].id));
+  });
+
+  it('stocks the chosen number of items the next time the shop opens', () => {
+    const before = shop.items();
+    shop.itemCount.set(4);
+    expect(shop.items()).toBe(before);
+    shop.openShop();
+    expect(shop.items().length).toBe(4);
   });
 
   it('ignores a reshuffle of an index outside the list', () => {
     const before = shop.items();
-    shop.reshuffle(ITEMS_PER_SHOP);
+    shop.reshuffle(DEFAULT_ITEM_COUNT);
     expect(shop.items()).toEqual(before);
   });
 

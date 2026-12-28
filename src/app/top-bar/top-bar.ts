@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { MAX_SPELL_LEVEL, MIN_SPELL_LEVEL, ShopService } from '../shop.service';
+import { MAX_ITEM_COUNT, MAX_SPELL_LEVEL, MIN_SPELL_LEVEL, ShopService } from '../shop.service';
 
 @Component({
   selector: 'app-top-bar',
@@ -15,11 +15,17 @@ export class TopBar {
     (_, i) => MIN_SPELL_LEVEL + i,
   );
 
+  protected readonly itemCounts = Array.from({ length: MAX_ITEM_COUNT }, (_, i) => i + 1);
+
   protected onMinLevelChange(event: Event): void {
     this.shop.minLevel.set(Number((event.target as HTMLSelectElement).value));
   }
 
   protected onMaxLevelChange(event: Event): void {
     this.shop.maxLevel.set(Number((event.target as HTMLSelectElement).value));
+  }
+
+  protected onItemCountChange(event: Event): void {
+    this.shop.itemCount.set(Number((event.target as HTMLSelectElement).value));
   }
 }
