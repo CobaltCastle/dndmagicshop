@@ -2,7 +2,7 @@
 
 [![Open the shop](https://img.shields.io/badge/%F0%9F%A7%99_Open_the_shop-cobaltcastle.github.io%2Fdndmagicshop-6f42c1?style=for-the-badge)](https://cobaltcastle.github.io/dndmagicshop/)
 
-**Play it now: https://rakiir.github.io/dndmagicshop/** (free, hosted on GitHub Pages, works on phones too)
+**Play it now: https://cobaltcastle.github.io/dndmagicshop/** (free, hosted on GitHub Pages, works on phones too)
 
 A DM tool for D&D 5e, written in Angular. It generates 10 random magic items, each bound to one of **361 spells**, for a shop your players can visit. Clicking an item's name opens the spell's page on D&D Beyond.
 
