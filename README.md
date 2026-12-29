@@ -12,8 +12,8 @@ The app runs entirely in the browser. There is no backend or database, so the bu
 
 - **Spell level:** pick a minimum and maximum spell level (Cantrip to 9) from the drop-downs at the top.
 - **Items:** pick how many items the shop stocks, from 1 to 30. The new number applies the next time you press Open Shop.
-- **Open Shop:** restocks every item and picks a new greeting and stat block for the shop owner.
-- **Re-Shuffle** (the replay icon on each item): replaces that one item. If you changed the spell level range, only the reshuffled item uses the new range.
+- **Open Shop:** restocks every item and picks a new greeting and stat block for the shop owner. No two items share an adjective or an item type, but they can share a spell.
+- **Re-Shuffle** (the replay icon on each item): replaces that one item. The new item never repeats an adjective or item type already on display. If you changed the spell level range, only the reshuffled item uses the new range.
 - **Roll Initiative:** opens a random stat block for the shop owner in a new tab, in case your players pick a fight or get caught stealing. It is one of: Commoner (CR 0), Guard (CR 1/8), Acolyte (CR 1/4), Knight (CR 3) or Mage (CR 6).
 
 ## Development

@@ -1,5 +1,6 @@
 import { ITEM_ADJECTIVES, ITEM_TYPES } from './item-names';
 import { SHOP_GREETINGS, SHOP_OWNER_STAT_BLOCKS } from './shop-owner';
+import { MAX_ITEM_COUNT } from '../shop.service';
 import { SPELLS } from './spells';
 
 function duplicates(values: readonly string[]): string[] {
@@ -54,7 +55,8 @@ describe('SPELLS', () => {
 describe('item names', () => {
   it('has unique, trimmed, non-empty adjectives and item types', () => {
     for (const list of [ITEM_ADJECTIVES, ITEM_TYPES]) {
-      expect(list.length).toBeGreaterThan(0);
+      // A reshuffle needs a word that none of the items on display use.
+      expect(list.length).toBeGreaterThan(MAX_ITEM_COUNT);
       expect(duplicates(list)).toEqual([]);
       for (const word of list) {
         expect(word.trim()).toBe(word);

@@ -4,6 +4,10 @@ import { Spell } from './data/spells';
 export interface MagicItem {
   /** Unique id, used to track the item in the list. */
   id: number;
+  /** First half of the name, e.g. "Ancient". No two items in the shop share one. */
+  adjective: string;
+  /** Second half of the name, e.g. "Amulet". No two items in the shop share one. */
+  type: string;
   /** Item name without the spell, e.g. "Ancient Amulet". */
   name: string;
   spell: Spell;
