@@ -3,7 +3,13 @@ import { TestBed } from '@angular/core/testing';
 import { SHOP_OWNER_STAT_BLOCKS } from './data/shop-owner';
 import { SPELLS } from './data/spells';
 import { saveDcForLevel, spellUrl } from './magic-item';
-import { DEFAULT_ITEM_COUNT, MAX_SPELL_LEVEL, MIN_SPELL_LEVEL, ShopService } from './shop.service';
+import {
+  DEFAULT_ITEM_COUNT,
+  MAX_ITEM_COUNT,
+  MAX_SPELL_LEVEL,
+  MIN_SPELL_LEVEL,
+  ShopService,
+} from './shop.service';
 
 describe('ShopService', () => {
   let shop: ShopService;
@@ -11,6 +17,12 @@ describe('ShopService', () => {
   beforeEach(() => {
     shop = TestBed.inject(ShopService);
   });
+
+  function expectNoRepeats(): void {
+    const items = shop.items();
+    expect(new Set(items.map((item) => item.adjective)).size).toBe(items.length);
+    expect(new Set(items.map((item) => item.type)).size).toBe(items.length);
+  }
 
   it('opens with a full shop and a greeting', () => {
     expect(shop.items().length).toBe(DEFAULT_ITEM_COUNT);
@@ -97,6 +109,35 @@ describe('ShopService', () => {
     expect(shop.items()).toBe(before);
     shop.openShop();
     expect(shop.items().length).toBe(4);
+  });
+
+  it('never shows the same adjective or item type twice in a full shop', () => {
+    shop.itemCount.set(MAX_ITEM_COUNT);
+    for (let i = 0; i < 50; i++) {
+      shop.openShop();
+      expectNoRepeats();
+    }
+  });
+
+  it('keeps adjectives and item types unique when items are reshuffled', () => {
+    shop.itemCount.set(MAX_ITEM_COUNT);
+    shop.openShop();
+    for (let i = 0; i < 300; i++) {
+      const index = i % MAX_ITEM_COUNT;
+      const before = shop.items()[index];
+      shop.reshuffle(index);
+      expect(shop.items()[index].adjective).not.toBe(before.adjective);
+      expect(shop.items()[index].type).not.toBe(before.type);
+      expectNoRepeats();
+    }
+  });
+
+  it('allows the same spell on more than one item', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    shop.openShop();
+    vi.restoreAllMocks();
+    expect(new Set(shop.items().map((item) => item.spell.name)).size).toBe(1);
+    expectNoRepeats();
   });
 
   it('ignores a reshuffle of an index outside the list', () => {

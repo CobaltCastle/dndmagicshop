@@ -41,16 +41,23 @@ export class ShopService {
     }
     this._greeting.set(pickRandom(SHOP_GREETINGS));
     this.rollStatBlock();
-    this._items.set(Array.from({ length: this.itemCount() }, () => this.generateItem()));
+    const items: MagicItem[] = [];
+    while (items.length < this.itemCount()) {
+      items.push(this.generateItem(items));
+    }
+    this._items.set(items);
   }
 
-  /** Replaces one item with a new one in the current level range. */
+  /**
+   * Replaces one item with a new one in the current level range. The new item's adjective and type
+   * differ from every item on display, including the one it replaces.
+   */
   reshuffle(index: number): void {
     if (!this.isLevelRangeValid()) {
       return;
     }
     this._items.update((items) =>
-      items.map((item, i) => (i === index ? this.generateItem() : item)),
+      items.map((item, i) => (i === index ? this.generateItem(items) : item)),
     );
   }
 
@@ -59,13 +66,22 @@ export class ShopService {
     this._statBlock.set(pickRandom(SHOP_OWNER_STAT_BLOCKS));
   }
 
-  private generateItem(): MagicItem {
+  /** Builds an item whose adjective and type are not used by any of the given items. */
+  private generateItem(existing: readonly MagicItem[]): MagicItem {
     const min = this.minLevel();
     const max = this.maxLevel();
     const spell = pickRandom(SPELLS.filter((s) => s.level >= min && s.level <= max));
+    const adjective = pickRandom(
+      ITEM_ADJECTIVES.filter((word) => !existing.some((item) => item.adjective === word)),
+    );
+    const type = pickRandom(
+      ITEM_TYPES.filter((word) => !existing.some((item) => item.type === word)),
+    );
     return {
       id: this.nextItemId++,
-      name: `${pickRandom(ITEM_ADJECTIVES)} ${pickRandom(ITEM_TYPES)}`,
+      adjective,
+      type,
+      name: `${adjective} ${type}`,
       spell,
       spellUrl: spellUrl(spell.name),
       saveDc: spell.savingThrow ? saveDcForLevel(spell.level) : null,
