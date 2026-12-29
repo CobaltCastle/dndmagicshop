@@ -1,13 +1,13 @@
 <header class="top-bar">
   <div class="top-bar__inner">
-    <div class="top-bar__intro">
+    <div class="top-bar__panel top-bar__intro">
       <h1 class="top-bar__title">Magic Shop</h1>
       <p class="top-bar__greeting">
         <span class="top-bar__speaker">Shop owner:</span> “{{ shop.greeting() }}”
       </p>
     </div>
 
-    <div class="top-bar__controls">
+    <div class="top-bar__panel top-bar__controls">
       <fieldset class="control-group">
         <legend>Spell level</legend>
         <label>
@@ -66,12 +66,12 @@
           Roll Initiative
         </a>
       </div>
-    </div>
 
-    @if (!shop.isLevelRangeValid()) {
-      <p class="top-bar__error" role="alert">
-        The minimum spell level can't be higher than the maximum.
-      </p>
-    }
+      @if (!shop.isLevelRangeValid()) {
+        <p class="top-bar__error" role="alert">
+          The minimum spell level can't be higher than the maximum.
+        </p>
+      }
+    </div>
   </div>
 </header>

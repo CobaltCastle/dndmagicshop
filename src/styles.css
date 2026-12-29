@@ -46,12 +46,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Parchment texture for the header and item cards. Kept here (not in component CSS)
+/* Parchment texture for the header panels and item cards. Kept here (not in component CSS)
    so the build bundles the image and its URL works under the GitHub Pages subpath. */
-.top-bar,
+.top-bar__panel,
 .product {
   background-color: var(--color-parchment);
   background-image: url('./images/parchment.svg');
+}
+
+/* Shelves of books, potions and trinkets behind the header, kept here for the same reason.
+   Anchored to the bottom so the header always ends on a shelf board. */
+.top-bar {
+  background-color: #2b190e;
+  background-image: url('./images/magic-shelf.svg');
+  background-position: center bottom;
 }
 
 /* Wooden planks for the footer, kept here for the same reason. The solid color is the fallback. */
