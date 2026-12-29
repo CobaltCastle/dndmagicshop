@@ -1,7 +1,10 @@
 .top-bar {
+  /* One shelf row in magic-shelf.svg, left clear below the panels so its items are always in view. */
+  --shelf-height: 160px;
+
+  padding-bottom: var(--shelf-height);
   color: var(--color-ink);
-  border-bottom: 4px solid var(--color-accent);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 40%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 60%);
 }
 
 .top-bar__inner {
@@ -12,7 +15,15 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 1rem;
+}
+
+/* Parchment notices on the shelves, so the text stays readable over the artwork. */
+.top-bar__panel {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 70%);
 }
 
 .top-bar__intro {
