@@ -54,6 +54,12 @@ body {
   background-image: url('./images/parchment.svg');
 }
 
+/* Wooden planks for the footer, kept here for the same reason. The solid color is the fallback. */
+.bottom-bar {
+  background-color: #3b2312;
+  background-image: url('./images/wood-planks.svg');
+}
+
 h1,
 h2,
 h3 {
