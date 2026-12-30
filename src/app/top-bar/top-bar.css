@@ -1,5 +1,5 @@
 .top-bar {
-  /* One shelf row in magic-shelf.svg, left clear below the panels so its items are always in view. */
+  /* One shelf row in magic-shelf.webp, left clear below the panels so its items are always in view. */
   --shelf-height: 160px;
 
   padding-bottom: var(--shelf-height);
