@@ -54,12 +54,13 @@ body {
   background-image: url('./images/parchment.svg');
 }
 
-/* Shelves of books, potions and trinkets behind the header, kept here for the same reason.
+/* Tileable 3D render of shelves of books, potions and trinkets behind the header, kept here for the same reason.
    Anchored to the bottom so the header always ends on a shelf board. */
 .top-bar {
-  background-color: #2b190e;
-  background-image: url('./images/magic-shelf.svg');
+  background-color: #1a0f08;
+  background-image: url('./images/magic-shelf.webp');
   background-position: center bottom;
+  background-size: 1600px 320px; /* the image is twice this size, for sharp screens */
 }
 
 /* Wooden planks for the footer, kept here for the same reason. The solid color is the fallback. */
